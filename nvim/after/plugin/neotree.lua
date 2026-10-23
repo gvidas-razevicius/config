@@ -1,0 +1,36 @@
+-- disable netrw at the very start of your init.lua
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
+-- set termguicolors to enable highlight groups
+vim.opt.termguicolors = true
+
+require("neo-tree").setup({
+    event_handlers = {
+        {
+            event = "file_open_requested",
+            handler = function()
+                require("neo-tree.command").execute({action = "close"})
+            end
+        },
+        {
+            event = "neo_tree_buffer_enter",
+            handler = function()
+                vim.opt_local.relativenumber = true
+            end,
+        },
+    },
+    filesystem = {
+        filtered_items = {
+            hide_dotfiles = false,
+        },
+    },
+    window = {
+        mappings = {
+            ["f"] = "noop",
+            ["<C-f>"] = "noop",
+        },
+    },
+})
+
+vim.keymap.set("n", "<F1>", ":Neotree filesystem reveal toggle<cr>")
